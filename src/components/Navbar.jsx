@@ -79,6 +79,73 @@ const Navbar = () => {
     return location.pathname === item.path;
   };
 
+  const renderNavLink = (item) => {
+    const active = isItemActive(item);
+    const baseClass = "relative py-1 text-xs font-medium uppercase tracking-[0.16em] transition-colors focus:outline-none focus-visible:text-orange-500";
+    const activeClass = active ? "text-white" : "text-zinc-400 hover:text-zinc-100";
+
+    // On home page: hash scroll. On sub-pages: route navigation.
+    if (location.pathname === "/") {
+      return (
+        <a
+          key={item.name}
+          href={`/#${item.sectionId}`}
+          onClick={(e) => handleSectionNavigation(e, item.sectionId)}
+          className={`${baseClass} ${activeClass}`}
+        >
+          {item.name}
+          {active && (
+            <span className="absolute inset-x-0 -bottom-1 h-0.5 bg-orange-500" aria-hidden="true" />
+          )}
+        </a>
+      );
+    }
+
+    return (
+      <Link
+        key={item.name}
+        to={item.path}
+        onClick={() => setIsOpen(false)}
+        className={`${baseClass} ${activeClass}`}
+      >
+        {item.name}
+        {active && (
+          <span className="absolute inset-x-0 -bottom-1 h-0.5 bg-orange-500" aria-hidden="true" />
+        )}
+      </Link>
+    );
+  };
+
+  const renderMobileNavLink = (item) => {
+    const active = isItemActive(item);
+    const baseClass = "py-3.5 text-sm font-medium uppercase tracking-[0.16em] transition-colors";
+    const activeClass = active ? "text-orange-500" : "text-zinc-300";
+
+    if (location.pathname === "/") {
+      return (
+        <a
+          key={item.name}
+          href={`/#${item.sectionId}`}
+          onClick={(e) => handleSectionNavigation(e, item.sectionId)}
+          className={`${baseClass} ${activeClass}`}
+        >
+          {item.name}
+        </a>
+      );
+    }
+
+    return (
+      <Link
+        key={item.name}
+        to={item.path}
+        onClick={() => setIsOpen(false)}
+        className={`${baseClass} ${activeClass}`}
+      >
+        {item.name}
+      </Link>
+    );
+  };
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
@@ -101,29 +168,7 @@ const Navbar = () => {
         </Link>
 
         <div className="hidden lg:flex items-center gap-7">
-          {navItems.map((item) => {
-            const active = isItemActive(item);
-            return (
-              <a
-                key={item.name}
-                href={`/#${item.sectionId}`}
-                onClick={(e) => handleSectionNavigation(e, item.sectionId)}
-                className={`relative py-1 text-xs font-medium uppercase tracking-[0.16em] transition-colors focus:outline-none focus-visible:text-orange-500 ${
-                  active
-                    ? "text-white"
-                    : "text-zinc-400 hover:text-zinc-100"
-                }`}
-              >
-                {item.name}
-                {active && (
-                  <span
-                    className="absolute inset-x-0 -bottom-1 h-0.5 bg-orange-500"
-                    aria-hidden="true"
-                  />
-                )}
-              </a>
-            );
-          })}
+          {navItems.map(renderNavLink)}
         </div>
 
         <div className="hidden lg:flex items-center gap-6">
@@ -133,13 +178,13 @@ const Navbar = () => {
           >
             {gymInfo.phones[0].raw}
           </a>
-          <a
-            href="/#membership"
+          <Link
+            to="/#membership"
             onClick={(e) => handleSectionNavigation(e, "membership")}
             className="bg-orange-500 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#08080A] transition-colors hover:bg-orange-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
           >
             Join Now
-          </a>
+          </Link>
         </div>
 
         <button
@@ -156,21 +201,7 @@ const Navbar = () => {
       {isOpen && (
         <div className="lg:hidden border-t border-white/10 bg-[#08080A] px-5 py-6">
           <div className="flex flex-col divide-y divide-white/10">
-            {navItems.map((item) => {
-              const active = isItemActive(item);
-              return (
-                <a
-                  key={item.name}
-                  href={`/#${item.sectionId}`}
-                  onClick={(e) => handleSectionNavigation(e, item.sectionId)}
-                  className={`py-3.5 text-sm font-medium uppercase tracking-[0.16em] transition-colors ${
-                    active ? "text-orange-500" : "text-zinc-300"
-                  }`}
-                >
-                  {item.name}
-                </a>
-              );
-            })}
+            {navItems.map(renderMobileNavLink)}
           </div>
 
           <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-5 text-xs tabular-nums text-zinc-400">
@@ -182,13 +213,13 @@ const Navbar = () => {
             </a>
           </div>
 
-          <a
-            href="/#membership"
+          <Link
+            to="/#membership"
             onClick={(e) => handleSectionNavigation(e, "membership")}
             className="mt-5 block w-full bg-orange-500 py-3.5 text-center text-xs font-semibold uppercase tracking-[0.18em] text-[#08080A]"
           >
             Join Now
-          </a>
+          </Link>
         </div>
       )}
     </header>

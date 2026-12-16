@@ -1,7 +1,5 @@
 import { useEffect } from "react";
 import { BrowserRouter as Router, Route, Routes, useLocation } from "react-router-dom";
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Membership from "./pages/Membership";
@@ -9,6 +7,9 @@ import Trainers from "./pages/Trainers";
 import Facilities from "./pages/Facilities";
 import Gallery from "./pages/Gallery";
 import Contact from "./pages/Contact";
+import NotFound from "./pages/NotFound";
+import PageLayout from "./components/PageLayout";
+import ContentPageLayout from "./components/ContentPageLayout";
 
 const ScrollManager = () => {
   const { pathname, hash } = useLocation();
@@ -34,21 +35,23 @@ function App() {
   return (
     <Router>
       <ScrollManager />
-      <div className="min-h-screen bg-[#08080A] text-zinc-100">
-        <Navbar />
-        <Routes>
+      <Routes>
+        <Route element={<PageLayout />}>
           <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
           <Route path="/programs" element={<Facilities />} />
           <Route path="/facilities" element={<Facilities />} />
-          <Route path="/trainers" element={<Trainers />} />
+        </Route>
+
+        <Route element={<ContentPageLayout />}>
+          <Route path="/about" element={<About />} />
           <Route path="/membership" element={<Membership />} />
+          <Route path="/trainers" element={<Trainers />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<Home />} />
-        </Routes>
-        <Footer />
-      </div>
+        </Route>
+
+        <Route path="*" element={<NotFound />} />
+      </Routes>
     </Router>
   );
 }

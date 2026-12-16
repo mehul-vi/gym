@@ -61,13 +61,6 @@ const BrandMark = ({ light = false }) => {
             2.0
           </span>
         </div>
-        <p
-          className={`mt-0.5 text-[10px] font-medium uppercase tracking-[0.22em] ${
-            light ? "text-zinc-600" : "text-zinc-400"
-          }`}
-        >
-          Utai • Chhattisgarh
-        </p>
       </div>
     </div>
   );

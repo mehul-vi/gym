@@ -33,12 +33,11 @@ const BMICalculator = () => {
     }
   };
 
-  const getCategoryColor = () => {
-    if (category === "Underweight") return "text-sky-400";
-    if (category === "Normal weight") return "text-emerald-400";
-    if (category === "Overweight") return "text-amber-400";
-    if (category === "Obese") return "text-red-400";
-    return "text-zinc-400";
+  const categoryColors = {
+    Underweight: "text-sky-400",
+    "Normal weight": "text-emerald-400",
+    Overweight: "text-amber-400",
+    Obese: "text-red-400",
   };
 
   return (
@@ -120,7 +119,7 @@ const BMICalculator = () => {
                     {bmi}
                   </p>
                 </div>
-                <p className={`text-base font-semibold ${getCategoryColor()}`}>
+                <p className={`text-base font-semibold ${categoryColors[category] || "text-zinc-400"}`}>
                   {category}
                 </p>
               </div>

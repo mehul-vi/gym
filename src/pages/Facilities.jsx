@@ -5,7 +5,7 @@ import BMICalculator from "../components/BMICalculator";
 
 const Facilities = () => {
   return (
-    <main className="min-h-screen bg-[#08080A] pt-20">
+    <main className="min-h-screen bg-[#08080A]">
       <ProgramsSection />
       <WorkoutPlans />
       <DietPlans />
