@@ -1,9 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://bodypower-gym.vercel.app/</loc>
+    <loc>/</loc>
   </url>
   <url>
-    <loc>https://bodypower-gym.vercel.app/contact</loc>
+    <loc>/about</loc>
+  </url>
+  <url>
+    <loc>/programs</loc>
+  </url>
+  <url>
+    <loc>/trainers</loc>
+  </url>
+  <url>
+    <loc>/membership</loc>
+  </url>
+  <url>
+    <loc>/gallery</loc>
+  </url>
+  <url>
+    <loc>/contact</loc>
   </url>
 </urlset>

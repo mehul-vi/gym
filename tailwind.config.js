@@ -5,14 +5,14 @@ export default {
     extend: {
       colors: {
         primary: {
-          DEFAULT: "#DC2626",
-          dark: "#991B1B",
-          light: "#EF4444",
+          DEFAULT: "#F97316",
+          dark: "#EA580C",
+          light: "#FB923C",
         },
       },
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],
-        heading: ["Montserrat", "sans-serif"],
+        heading: ["Oswald", "system-ui", "sans-serif"],
       },
     },
   },

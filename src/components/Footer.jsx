@@ -1,96 +1,77 @@
-import { Link } from "react-router-dom";
-import {
-  FaDumbbell,
-  FaMapMarkerAlt,
-  FaPhone,
-  FaEnvelope,
-  FaClock,
-  FaFacebook,
-  FaInstagram,
-  FaTwitter,
-  FaWhatsapp,
-} from "react-icons/fa";
-import { FaThreads } from "react-icons/fa6";
-import bodypower from "../assets/logo.png";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
+import BrandMark from "./BrandMark";
+import { getWhatsAppUrl, gymInfo } from "../data/gymData";
+
+const footerLinks = [
+  { name: "Home", sectionId: "home", path: "/" },
+  { name: "About", sectionId: "about", path: "/about" },
+  { name: "Programs", sectionId: "programs", path: "/programs" },
+  { name: "Trainers", sectionId: "trainers", path: "/trainers" },
+  { name: "Membership", sectionId: "membership", path: "/membership" },
+  { name: "Gallery", sectionId: "gallery", path: "/gallery" },
+  { name: "Contact", sectionId: "contact", path: "/contact" },
+];
 
 const Footer = () => {
-  const quickLinks = [
-    { name: "Home", path: "/" },
-    { name: "About Us", path: "/about" },
-    { name: "Membership Plans", path: "/membership" },
-    { name: "Our Trainers", path: "/trainers" },
-    { name: "Facilities", path: "/facilities" },
-    { name: "Gallery", path: "/gallery" },
-    { name: "Contact Us", path: "/contact" },
-  ];
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleLinkClick = (e, item) => {
+    e.preventDefault();
+    if (location.pathname === "/") {
+      const target = document.getElementById(item.sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+    }
+    navigate(`/#${item.sectionId}`);
+  };
 
   return (
-    <footer className="bg-gradient-to-b from-gray-900 to-black border-t border-gray-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div>
-            <div className="flex items-center space-x-3 mb-4">
-              <div className="bg-primary p-2 rounded-lg">
-                {/* <FaDumbbell className="text-2xl text-white" /> */}
-                <div className="bg-white rounded-lg group-hover:scale-110 transition-transform duration-300 w-12 h-12 flex items-center justify-center overflow-hidden">
-                  <img
-                    src={bodypower}
-                    alt="Body Power Gym Logo"
-                    className="w-full h-full object-contain scale-100 transform"
-                  />
-                </div>
-              </div>
-              <div>
-                <h3 className="text-xl font-heading font-bold text-white">
-                  BODY POWER GYM
-                </h3>
-                <p className="text-xs text-gray-400">Best Gym in Kamothe</p>
-              </div>
-            </div>
-            <p className="text-gray-400 text-sm mb-4">
-              Transform your body and mind at Navi Mumbai's premier fitness
-              destination.
+    <footer className="border-t border-white/10 bg-[#08080A] text-zinc-400">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <BrandMark />
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-zinc-400">
+              Strength training, weight training, cardio, and personal coaching
+              in Utai, Chhattisgarh.
             </p>
-            <div className="flex space-x-3">
+            <div className="mt-6 flex flex-wrap gap-6 text-xs font-semibold uppercase tracking-[0.16em]">
               <a
-                href="https://www.facebook.com/bodypowerkamothe/"
-                className="bg-gray-800 hover:bg-primary text-white p-2.5 rounded-lg transition-colors"
-              >
-                <FaFacebook size={18} />
-              </a>
-              <a
-                href="https://www.instagram.com/bodypowerkamothe/"
-                className="bg-gray-800 hover:bg-primary text-white p-2.5 rounded-lg transition-colors"
-              >
-                <FaInstagram size={18} />
-              </a>
-              <a
-                href="https://www.threads.com/@bodypowerkamothe"
-                className="bg-gray-800 hover:bg-primary text-white p-2.5 rounded-lg transition-colors"
-              >
-                <FaThreads size={18} />
-              </a>
-              <a
-                href="https://wa.me/917045813690"
+                href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-gray-800 hover:bg-green-600 text-white p-2.5 rounded-lg transition-colors"
+                className="inline-flex items-center gap-1 text-orange-500 hover:text-orange-400"
               >
-                <FaWhatsapp size={18} />
+                <span>WhatsApp Desk</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+              <a
+                href={gymInfo.mapDirectionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-zinc-300 hover:text-white"
+              >
+                <span>Google Maps</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </div>
           </div>
 
-          <div>
-            <h3 className="text-lg font-heading font-bold text-white mb-4">
-              Quick Links
-            </h3>
-            <ul className="space-y-2">
-              {quickLinks.map((link) => (
-                <li key={link.path}>
+          <div className="md:col-span-3">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500">
+              Navigate
+            </p>
+            <ul className="mt-4 grid grid-cols-2 gap-y-2.5 gap-x-4 md:grid-cols-1">
+              {footerLinks.map((link) => (
+                <li key={link.name}>
                   <Link
                     to={link.path}
-                    className="text-gray-400 hover:text-primary text-sm transition-colors inline-block"
+                    onClick={(e) => handleLinkClick(e, link)}
+                    className="text-sm text-zinc-300 transition-colors hover:text-orange-500"
                   >
                     {link.name}
                   </Link>
@@ -99,76 +80,32 @@ const Footer = () => {
             </ul>
           </div>
 
-          <div>
-            <h3 className="text-lg font-heading font-bold text-white mb-4">
-              Contact Info
-            </h3>
-            <ul className="space-y-3">
-              <li className="flex items-start space-x-3">
-                <FaMapMarkerAlt className="text-primary mt-1 flex-shrink-0" />
-                <span className="text-gray-400 text-sm">
-                  1st Floor, Trimurti Enclave, Plot No. 6, Opposite Saksham
-                  Mall, Sector 9, Kamothe, Panvel, Navi Mumbai 410209
-                </span>
-              </li>
-              <li className="flex items-center space-x-3">
-                <FaPhone className="text-primary flex-shrink-0" />
+          <div className="md:col-span-4">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500">
+              Gym Address &amp; Desk
+            </p>
+            <p className="mt-4 text-sm leading-relaxed text-zinc-300">
+              {gymInfo.address}
+            </p>
+            <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 tabular-nums">
+              {gymInfo.phones.map((phone) => (
                 <a
-                  href="tel:07045813690"
-                  className="text-gray-400 hover:text-primary text-sm transition-colors"
+                  key={phone.raw}
+                  href={phone.tel}
+                  className="text-sm font-medium text-white transition-colors hover:text-orange-500"
                 >
-                  07045813690
+                  {phone.raw}
                 </a>
-              </li>
-              <li className="flex items-center space-x-3">
-                <FaEnvelope className="text-primary flex-shrink-0" />
-                <a
-                  href="mailto:info@bodypowergym.com"
-                  className="text-gray-400 hover:text-primary text-sm transition-colors"
-                >
-                  info@bodypowergym.com
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-lg font-heading font-bold text-white mb-4">
-              Opening Hours
-            </h3>
-            <ul className="space-y-3">
-              <li className="flex items-start space-x-3">
-                <FaClock className="text-primary mt-1 flex-shrink-0" />
-                <div className="text-sm">
-                  <p className="text-white font-medium">Monday - Saturday</p>
-                  <p className="text-gray-400">5:00 AM - 11:00 PM</p>
-                </div>
-              </li>
-              <li className="flex items-start space-x-3">
-                <FaClock className="text-primary mt-1 flex-shrink-0" />
-                <div className="text-sm">
-                  <p className="text-white font-medium">Sunday</p>
-                  <p className="text-gray-400">6:00 PM - 10:00 PM</p>
-                </div>
-              </li>
-            </ul>
-            <div className="mt-6">
-              <p className="text-xs text-gray-500 mb-2">Rating</p>
-              <div className="flex items-center space-x-2">
-                <div className="flex text-yellow-400">
-                  {"★".repeat(4)}
-                  {"☆".repeat(1)}
-                </div>
-                <span className="text-sm text-gray-400">4.4 (387 reviews)</span>
-              </div>
+              ))}
             </div>
           </div>
         </div>
 
-        <div className="border-t border-gray-800 mt-8 pt-8 text-center">
-          <p className="text-gray-400 text-sm">
-            © {new Date().getFullYear()} Body Power Gym. All rights reserved.
+        <div className="mt-14 flex flex-col justify-between gap-3 border-t border-white/10 pt-6 text-xs text-zinc-500 sm:flex-row sm:items-center">
+          <p>
+            © {new Date().getFullYear()} {gymInfo.name}. All rights reserved.
           </p>
+          <p>College Colony, Utai, Chhattisgarh</p>
         </div>
       </div>
     </footer>

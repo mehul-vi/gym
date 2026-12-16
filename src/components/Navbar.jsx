@@ -1,131 +1,197 @@
-import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { FaBars, FaTimes, FaDumbbell, FaPhone } from "react-icons/fa";
-import { motion, AnimatePresence } from "framer-motion";
-import bodypower from "../assets/logo.png";
+import { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Menu, X } from "lucide-react";
+import BrandMark from "./BrandMark";
+import { gymInfo } from "../data/gymData";
+
+const navItems = [
+  { name: "Home", sectionId: "home", path: "/" },
+  { name: "About", sectionId: "about", path: "/about" },
+  { name: "Programs", sectionId: "programs", path: "/programs" },
+  { name: "Trainers", sectionId: "trainers", path: "/trainers" },
+  { name: "Membership", sectionId: "membership", path: "/membership" },
+  { name: "Contact", sectionId: "contact", path: "/contact" },
+];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
   const location = useLocation();
+  const navigate = useNavigate();
 
-  const navItems = [
-    { name: "Home", path: "/" },
-    { name: "About", path: "/about" },
-    { name: "Membership", path: "/membership" },
-    { name: "Trainers", path: "/trainers" },
-    { name: "Facilities", path: "/facilities" },
-    { name: "Gallery", path: "/gallery" },
-    { name: "Contact", path: "/contact" },
-  ];
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 32);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-  const isActive = (path) => location.pathname === path;
+  useEffect(() => {
+    if (location.pathname !== "/") return;
+
+    const sectionIds = navItems.map((item) => item.sectionId);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px" }
+    );
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const handleEscape = (e) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, []);
+
+  const handleSectionNavigation = (e, sectionId) => {
+    e.preventDefault();
+    setIsOpen(false);
+    if (location.pathname === "/") {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        setActiveSection(sectionId);
+        return;
+      }
+    }
+    navigate(`/#${sectionId}`);
+  };
+
+  const isItemActive = (item) => {
+    if (location.pathname === "/") {
+      return activeSection === item.sectionId;
+    }
+    return location.pathname === item.path;
+  };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-md border-b border-gray-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          <Link to="/" className="flex items-center space-x-3 group">
-            <div className="bg-white rounded-lg group-hover:scale-110 transition-transform duration-300 w-12 h-12 flex items-center justify-center overflow-hidden">
-              <img
-                src={bodypower}
-                alt="Body Power Gym Logo"
-                className="w-full h-full object-contain scale-100 transform"
-              />
-            </div>
-            <div>
-              <h1 className="text-xl font-heading font-bold text-white leading-none">
-                BODY POWER GYM
-              </h1>
-              <p className="text-[10px] uppercase tracking-wider text-gray-400 mt-1">
-                Best Gym in Kamothe
-              </p>
-            </div>
-          </Link>
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
+        scrolled || isOpen
+          ? "border-b border-white/10 bg-[#08080A]/95 backdrop-blur-sm"
+          : "border-b border-white/10 bg-[#08080A]/60 backdrop-blur-sm"
+      }`}
+    >
+      <nav
+        aria-label="Primary navigation"
+        className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8"
+      >
+        <Link
+          to="/"
+          onClick={(e) => handleSectionNavigation(e, "home")}
+          aria-label="ROCK XTREME FITNESS 2.0 Home"
+          className="focus:outline-none focus-visible:ring-1 focus-visible:ring-orange-500"
+        >
+          <BrandMark />
+        </Link>
 
-          <div className="hidden md:flex items-center space-x-1">
-            {navItems.map((item) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
-                  isActive(item.path)
-                    ? "bg-primary text-white"
-                    : "text-gray-300 hover:text-white hover:bg-gray-800"
+        <div className="hidden lg:flex items-center gap-7">
+          {navItems.map((item) => {
+            const active = isItemActive(item);
+            return (
+              <a
+                key={item.name}
+                href={`/#${item.sectionId}`}
+                onClick={(e) => handleSectionNavigation(e, item.sectionId)}
+                className={`relative py-1 text-xs font-medium uppercase tracking-[0.16em] transition-colors focus:outline-none focus-visible:text-orange-500 ${
+                  active
+                    ? "text-white"
+                    : "text-zinc-400 hover:text-zinc-100"
                 }`}
               >
                 {item.name}
-              </Link>
-            ))}
-          </div>
-
-          <div className="hidden md:flex items-center space-x-4">
-            <a
-              href="tel:07045813690"
-              className="flex items-center space-x-2 text-gray-300 hover:text-primary transition-colors"
-            >
-              <FaPhone className="text-sm" />
-              <span className="text-sm font-medium">07045813690</span>
-            </a>
-            <Link
-              to="/membership"
-              className="bg-primary hover:bg-primary-dark text-white px-6 py-2.5 rounded-lg font-semibold transition-all duration-300 hover:scale-105"
-            >
-              Join Now
-            </Link>
-          </div>
-
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-white p-2 hover:bg-gray-800 rounded-lg transition-colors"
-          >
-            {isOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
-          </button>
+                {active && (
+                  <span
+                    className="absolute inset-x-0 -bottom-1 h-0.5 bg-orange-500"
+                    aria-hidden="true"
+                  />
+                )}
+              </a>
+            );
+          })}
         </div>
-      </div>
 
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="md:hidden bg-black/98 border-t border-gray-800 overflow-hidden"
+        <div className="hidden lg:flex items-center gap-6">
+          <a
+            href={gymInfo.phones[0].tel}
+            className="text-xs font-medium tracking-wider tabular-nums text-zinc-300 transition-colors hover:text-orange-500"
           >
-            <div className="px-4 py-4 space-y-2">
-              {navItems.map((item) => (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  onClick={() => setIsOpen(false)}
-                  className={`block px-4 py-3 rounded-lg text-sm font-medium transition-all ${
-                    isActive(item.path)
-                      ? "bg-primary text-white"
-                      : "text-gray-300 hover:bg-gray-800 hover:text-white"
+            {gymInfo.phones[0].raw}
+          </a>
+          <a
+            href="/#membership"
+            onClick={(e) => handleSectionNavigation(e, "membership")}
+            className="bg-orange-500 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#08080A] transition-colors hover:bg-orange-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
+          >
+            Join Now
+          </a>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setIsOpen((prev) => !prev)}
+          aria-expanded={isOpen}
+          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+          className="lg:hidden p-2 text-zinc-100 transition-colors hover:text-orange-500 focus:outline-none"
+        >
+          {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
+      </nav>
+
+      {isOpen && (
+        <div className="lg:hidden border-t border-white/10 bg-[#08080A] px-5 py-6">
+          <div className="flex flex-col divide-y divide-white/10">
+            {navItems.map((item) => {
+              const active = isItemActive(item);
+              return (
+                <a
+                  key={item.name}
+                  href={`/#${item.sectionId}`}
+                  onClick={(e) => handleSectionNavigation(e, item.sectionId)}
+                  className={`py-3.5 text-sm font-medium uppercase tracking-[0.16em] transition-colors ${
+                    active ? "text-orange-500" : "text-zinc-300"
                   }`}
                 >
                   {item.name}
-                </Link>
-              ))}
-              <a
-                href="tel:07045813690"
-                className="block px-4 py-3 rounded-lg text-sm font-medium text-gray-300 hover:bg-gray-800 hover:text-white transition-all"
-              >
-                <FaPhone className="inline mr-2" />
-                Call: 07045813690
-              </a>
-              <Link
-                to="/membership"
-                onClick={() => setIsOpen(false)}
-                className="block text-center bg-primary hover:bg-primary-dark text-white px-4 py-3 rounded-lg font-semibold transition-all"
-              >
-                Join Now
-              </Link>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </nav>
+                </a>
+              );
+            })}
+          </div>
+
+          <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-5 text-xs tabular-nums text-zinc-400">
+            <a href={gymInfo.phones[0].tel} className="hover:text-white">
+              {gymInfo.phones[0].raw}
+            </a>
+            <a href={gymInfo.phones[1].tel} className="hover:text-white">
+              {gymInfo.phones[1].raw}
+            </a>
+          </div>
+
+          <a
+            href="/#membership"
+            onClick={(e) => handleSectionNavigation(e, "membership")}
+            className="mt-5 block w-full bg-orange-500 py-3.5 text-center text-xs font-semibold uppercase tracking-[0.18em] text-[#08080A]"
+          >
+            Join Now
+          </a>
+        </div>
+      )}
+    </header>
   );
 };
 

@@ -29,7 +29,7 @@ const createRecord = (payload) => ({
 });
 
 export const saveContactInquiry = (inquiry) => {
-  const key = "bodypower_contact_inquiries";
+  const key = "rock_xtreme_contact_inquiries";
   const items = readCollection(key);
   const record = createRecord({ ...inquiry, status: "pending" });
   items.unshift(record);
@@ -38,7 +38,7 @@ export const saveContactInquiry = (inquiry) => {
 };
 
 export const saveMembershipApplication = (application) => {
-  const key = "bodypower_membership_applications";
+  const key = "rock_xtreme_membership_applications";
   const items = readCollection(key);
   const record = createRecord({ ...application, status: "pending" });
   items.unshift(record);

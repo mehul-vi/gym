@@ -1,126 +1,134 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
-import { FaCalculator } from "react-icons/fa";
 
 const BMICalculator = () => {
   const [height, setHeight] = useState("");
   const [weight, setWeight] = useState("");
   const [bmi, setBmi] = useState(null);
   const [category, setCategory] = useState("");
+  const [error, setError] = useState("");
 
   const calculateBMI = (e) => {
     e.preventDefault();
+    const h = Number(height);
+    const w = Number(weight);
 
-    if (height && weight) {
-      const heightInMeters = height / 100;
-      const bmiValue = (weight / (heightInMeters * heightInMeters)).toFixed(1);
-      setBmi(bmiValue);
+    if (!h || h < 100 || h > 250 || !w || w < 30 || w > 250) {
+      setError("Enter a valid height (100–250 cm) and weight (30–250 kg).");
+      return;
+    }
 
-      if (bmiValue < 18.5) {
-        setCategory("Underweight");
-      } else if (bmiValue >= 18.5 && bmiValue < 25) {
-        setCategory("Normal weight");
-      } else if (bmiValue >= 25 && bmiValue < 30) {
-        setCategory("Overweight");
-      } else {
-        setCategory("Obese");
-      }
+    setError("");
+    const heightInMeters = h / 100;
+    const bmiValue = Number((w / (heightInMeters * heightInMeters)).toFixed(1));
+    setBmi(bmiValue);
+
+    if (bmiValue < 18.5) {
+      setCategory("Underweight");
+    } else if (bmiValue < 25) {
+      setCategory("Normal weight");
+    } else if (bmiValue < 30) {
+      setCategory("Overweight");
+    } else {
+      setCategory("Obese");
     }
   };
 
   const getCategoryColor = () => {
-    if (category === "Underweight") return "text-blue-400";
-    if (category === "Normal weight") return "text-green-400";
-    if (category === "Overweight") return "text-yellow-400";
+    if (category === "Underweight") return "text-sky-400";
+    if (category === "Normal weight") return "text-emerald-400";
+    if (category === "Overweight") return "text-amber-400";
     if (category === "Obese") return "text-red-400";
-    return "text-gray-400";
+    return "text-zinc-400";
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      className="bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-2xl p-8"
-    >
-      <div className="flex items-center space-x-3 mb-6">
-        <div className="bg-primary p-3 rounded-lg">
-          <FaCalculator className="text-2xl text-white" />
-        </div>
-        <h3 className="text-2xl font-heading font-bold text-white">
-          BMI Calculator
-        </h3>
-      </div>
-
-      <form onSubmit={calculateBMI} className="space-y-6">
-        <div>
-          <label className="block text-sm font-medium text-gray-300 mb-2">
-            Height (cm)
-          </label>
-          <input
-            type="number"
-            value={height}
-            onChange={(e) => setHeight(e.target.value)}
-            required
-            min="100"
-            max="250"
-            className="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-primary"
-            placeholder="Enter your height in cm"
-          />
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-gray-300 mb-2">
-            Weight (kg)
-          </label>
-          <input
-            type="number"
-            value={weight}
-            onChange={(e) => setWeight(e.target.value)}
-            required
-            min="30"
-            max="200"
-            className="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-primary"
-            placeholder="Enter your weight in kg"
-          />
-        </div>
-
-        <button
-          type="submit"
-          className="w-full bg-primary hover:bg-primary-dark text-white py-3 rounded-lg font-bold transition-all duration-300"
-        >
-          Calculate BMI
-        </button>
-      </form>
-
-      {bmi && (
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          className="mt-8 p-6 bg-gray-900 rounded-xl border border-gray-700 text-center"
-        >
-          <p className="text-gray-400 mb-2">Your BMI</p>
-          <p className="text-5xl font-bold text-primary mb-2">{bmi}</p>
-          <p className={`text-xl font-semibold ${getCategoryColor()}`}>
-            {category}
-          </p>
-
-          <div className="mt-6 pt-6 border-t border-gray-700">
-            <p className="text-sm text-gray-400 mb-3">BMI Categories:</p>
-            <div className="grid grid-cols-2 gap-2 text-xs text-left">
-              <div className="text-blue-400">{"< 18.5"}</div>
-              <div className="text-gray-300">Underweight</div>
-              <div className="text-green-400">18.5 - 24.9</div>
-              <div className="text-gray-300">Normal weight</div>
-              <div className="text-yellow-400">25 - 29.9</div>
-              <div className="text-gray-300">Overweight</div>
-              <div className="text-red-400">{"≥ 30"}</div>
-              <div className="text-gray-300">Obese</div>
-            </div>
+    <section className="border-t border-white/10 bg-[#121215] py-16 text-zinc-100">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-orange-500">
+              Baseline Check
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-bold uppercase leading-none tracking-tight sm:text-4xl">
+              BMI Calculator
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+              Use this quick height-to-weight reference before selecting a
+              strength, fat-loss, or conditioning plan.
+            </p>
           </div>
-        </motion.div>
-      )}
-    </motion.div>
+
+          <div className="lg:col-span-7">
+            <form onSubmit={calculateBMI} noValidate className="space-y-5">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="bmi-height"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-400"
+                  >
+                    Height (cm)
+                  </label>
+                  <input
+                    id="bmi-height"
+                    type="number"
+                    min="100"
+                    max="250"
+                    value={height}
+                    onChange={(e) => setHeight(e.target.value)}
+                    placeholder="172"
+                    className="mt-1.5 w-full border-b border-zinc-700 bg-transparent py-2.5 text-sm text-white placeholder-zinc-600 focus:border-orange-500 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="bmi-weight"
+                    className="block text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-400"
+                  >
+                    Weight (kg)
+                  </label>
+                  <input
+                    id="bmi-weight"
+                    type="number"
+                    min="30"
+                    max="250"
+                    value={weight}
+                    onChange={(e) => setWeight(e.target.value)}
+                    placeholder="70"
+                    className="mt-1.5 w-full border-b border-zinc-700 bg-transparent py-2.5 text-sm text-white placeholder-zinc-600 focus:border-orange-500 focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              {error && <p className="text-xs text-red-400">{error}</p>}
+
+              <button
+                type="submit"
+                className="bg-orange-500 px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#08080A] transition-colors hover:bg-orange-400"
+              >
+                Calculate BMI
+              </button>
+            </form>
+
+            {bmi !== null && (
+              <div className="mt-8 flex flex-wrap items-baseline justify-between gap-4 border-t border-white/10 pt-5">
+                <div>
+                  <span className="text-xs uppercase tracking-[0.16em] text-zinc-500">
+                    Estimated BMI
+                  </span>
+                  <p className="mt-1 font-display text-4xl font-bold tabular-nums text-orange-500">
+                    {bmi}
+                  </p>
+                </div>
+                <p className={`text-base font-semibold ${getCategoryColor()}`}>
+                  {category}
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 };
 
